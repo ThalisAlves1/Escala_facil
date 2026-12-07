@@ -543,6 +543,25 @@ const {chromium} = require("playwright");
     await importPage.locator("#undo").click();
     assert.equal(await importPage.locator("#calendar .info-button").count(),1);
     assert.equal(await importedSlot(1).innerText(),"FE");
+    await importPage.locator("#add-person").click();
+    await importPage.getByLabel("Matrícula",{exact:true}).fill("9999");
+    await importPage.getByLabel("Nome completo").fill("Paula Teste");
+    await importPage.getByRole("button",{name:"Salvar profissional"}).click();
+    await importPage.locator("#import-nav").click();
+    await importPage.locator("#import-file").setInputFiles("work/planilha-importacao-exemplo.xlsx");
+    await importPage.locator("#import-preview strong").waitFor();
+    assert.match(await importPage.locator("#import-preview").innerText(),/3 novos, 1 já cadastrados/);
+    await importPage.locator("#import-dialog [data-close]").click();
+
+    const unreadable = await browser.newPage({locale:"pt-BR"});
+    unreadable.setDefaultTimeout(7000);
+    unreadable.on("pageerror",(error) => errors.push(error.message));
+    await unreadable.goto(file);
+    await unreadable.evaluate(() => localStorage.setItem("escala-enfermagem-v1",'{"version":3}'));
+    await unreadable.reload();
+    await unreadable.locator("#next").click();
+    assert.equal(await unreadable.evaluate(() => localStorage.getItem("escala-enfermagem-v1-ilegivel")),'{"version":3}');
+    await unreadable.close();
 
     const holidayPage = await browser.newPage({locale:"pt-BR"});
     holidayPage.setDefaultTimeout(7000);
