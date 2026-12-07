@@ -1,0 +1,26 @@
+{
+  "contract": "escalafacil-contrato-visual.md",
+  "targetViewports": ["1440x900", "768x900", "375x900", "320x900"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Os controles de semana respondem a Enter e Tab, têm nome acessível, foco visível e pelo menos 32 px de altura. O botão principal passou a verificação de contraste de 4,5:1. A preferência por movimento reduzido desativa a transição dos botões."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "A página não rola na horizontal nos quatro tamanhos. A rolagem da grade fica no próprio painel. O foco alcança o último controle de navegação em 375 px. Nomes longos na equipe e no setor foram testados em 320 px."
+  },
+  "contentStates": {
+    "loading": {"status":"pass","evidence":"Com a leitura da planilha retardada no teste, a mensagem de leitura fica visível e a ação de importar permanece desativada."},
+    "empty": {"status":"pass","evidence":"Uma escala vazia oferece cadastro e desativa o preenchimento em lote. Uma busca sem resultados oferece limpeza."},
+    "error": {"status":"pass","evidence":"Arquivos sem nomes ou com linha duplicada exibem um erro e deixam a confirmação desativada."},
+    "partial": {"status":"pass","evidence":"A prévia e a grade mostram o profissional de teste cadastrado com campos opcionais em branco, sem criar horários nem plantões."},
+    "success": {"status":"pass","evidence":"O cadastro habilita a ação de preencher em lote. O teste confirma os dados importados e a reversão com Desfazer."},
+    "permission": {"status":"not-applicable","reason":"O HTML local não tem login nem permissões de conta. A seleção de arquivos é feita pelo seletor nativo, por indicação do usuário."}
+  },
+  "renderedEvidence": [
+    {"viewport":"1440x900","artifact":"escala-1440.png","observation":"Navegação lateral, cabeçalho com a competência e grade de fevereiro visível de ponta a ponta."},
+    {"viewport":"768x900","artifact":"escala-768.png","observation":"Navegação no topo, ações completas e grade com rolagem interna."},
+    {"viewport":"375x900","artifact":"escala-375.png","observation":"Rótulos do menu cabem no topo e os controles de busca e dia ficam na mesma linha."},
+    {"viewport":"320x900","artifact":"escala-320.png","observation":"Competência, navegação e seletor de semanas cabem na tela. A coluna do profissional permanece fixa."}
+  ]
+}
