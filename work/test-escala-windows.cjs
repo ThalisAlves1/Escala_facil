@@ -116,5 +116,6 @@ async function startLocal(folder) {
   } finally {
     await main.close();
     if (server) await server.stop();
+    await fs.rm(scratch,{recursive:true,force:true});
   }
 })().catch((error) => { console.error(error); process.exitCode = 1; });
